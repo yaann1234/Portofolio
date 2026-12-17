@@ -126,7 +126,7 @@ export function ToolsSection() {
                         isSelected ? 'text-[var(--accent-clay)]' : 'text-[var(--text-muted)]'
                       }`}
                     >
-                      {tool.usedIn}
+                      {tool.category}
                     </div>
                   </div>
                 </div>
