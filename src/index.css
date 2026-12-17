@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #EAE2D6;
+  --bg-secondary: #C7B29B;
+  --bg-surface: #F5EFE6;
+  --bg-band: #DCE5DC;
+  --dark-card-bg: #2E3D32;
+  --text-primary: #2B251E;
+  --text-muted: #61594D;
+  --border-hairline: #CFC3B2;
+  --btn-bg: #3B2E24;
+  --btn-text: #F7F2EA;
+  --btn-badge-bg: #C27B48;
+  --btn-badge-icon: #F7F2EA;
+  --accent-primary: #4A785A;
+  --accent-primary-ink: #F7F2EA;
+  --accent-primary-soft: rgba(74, 120, 90, 0.16);
+  --accent-clay: #C27B48;
+  --accent-clay-soft: rgba(194, 123, 72, 0.18);
+  --accent-teal: #5F8E8A;
+  --accent-olive: #8A8F56;
+  --accent-sand: #DFC3A5;
+  --accent-secondary: #3B2E24;
+  --accent-secondary-soft: rgba(59, 46, 36, 0.1);
+  --grid-line: rgba(59, 46, 36, 0.045);
+}
+
+.dark {
+  --bg-primary: #181613;
+  --bg-secondary: #2F2A23;
+  --bg-surface: #221F1A;
+  --bg-band: #1C231D;
+  --dark-card-bg: #26332A;
+  --text-primary: #EFE9DF;
+  --text-muted: #AAA092;
+  --border-hairline: #37322A;
+  --btn-bg: #D99660;
+  --btn-text: #181613;
+  --btn-badge-bg: #181613;
+  --btn-badge-icon: #D99660;
+  --accent-primary: #7BAE8B;
+  --accent-primary-ink: #181613;
+  --accent-primary-soft: rgba(123, 174, 139, 0.17);
+  --accent-clay: #D99660;
+  --accent-clay-soft: rgba(217, 150, 96, 0.18);
+  --accent-teal: #7FAEA9;
+  --accent-olive: #AAB072;
+  --accent-sand: #3A2F24;
+  --accent-secondary: #EFE9DF;
+  --accent-secondary-soft: rgba(239, 233, 223, 0.1);
+  --grid-line: rgba(239, 233, 223, 0.04);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--accent-primary);
+  color: var(--accent-primary-ink);
+}
+
+.font-display {
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+  letter-spacing: -0.005em;
+}
+
+.font-hand {
+  font-family: 'Caveat', cursive;
+  letter-spacing: 0.01em;
+}
+
+.font-serif-body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.font-ui {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Giant outlined background watermark numbers */
+.watermark-num {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--border-hairline);
+  user-select: none;
+  pointer-events: none;
+  line-height: 0.85;
+}
+
+/* Subtle paper grain overlay */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Infinite editorial marquee */
+@keyframes editorial-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: editorial-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-container:hover .marquee-track,
+.marquee-container:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+}
