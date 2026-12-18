@@ -482,7 +482,7 @@ export const CERTIFICATES_DATA: CertificateEntry[] = [
 export const CONTACT_DATA = {
   fullName: 'Gemma Althaf Hayyan Naqi',
   email: 'gemma.althaf@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/gemma-althaf-hayyan-naqi-094682323/',
+  linkedin: 'https://www.linkedin.com/in/gemma-althaf-hayyan-naqi',
   github: 'https://github.com/yaann1234',
   year: '2026',
 };
